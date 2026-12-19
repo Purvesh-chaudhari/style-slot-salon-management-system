@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owner dashboard | Style Slot</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Owner dashboard</h1>
+    <p class="by">Today</p>
+
+    <div class="stats">
+      <div class="stat">Customers came<strong>{{ came }}</strong></div>
+      <div class="stat">Waiting<strong>{{ waiting }}</strong></div>
+      <div class="stat">Completed<strong>{{ completed }}</strong></div>
+      <div class="stat">Cancelled<strong>{{ cancelled }}</strong></div>
+    </div>
+
+    <div class="earn">
+      <span>Today’s earnings</span>
+      <strong>₹{{ earnings }}</strong>
+    </div>
+
+    <div class="turn">
+      {% if current %}
+        <span>Token {{ current[0] }}, {{ current[1] }}</span>
+        <strong>In service</strong>
+      {% elif nxt %}
+        <span>Token {{ nxt[0] }}, {{ nxt[1] }}</span>
+        <strong>Next</strong>
+      {% else %}
+        <span>No one is waiting.</span>
+      {% endif %}
+    </div>
+
+    <form class="actions" method="post" action="{{ url_for('dashboard_action', action='next') }}">
+      <button>Call next</button>
+    </form>
+    <form class="actions" method="post" action="{{ url_for('dashboard_action', action='complete') }}">
+      <button class="outline">Mark complete</button>
+    </form>
+    <form class="actions" method="post" action="{{ url_for('dashboard_action', action='cancel') }}">
+      <button class="outline">Cancel</button>
+    </form>
+
+    <a href="{{ url_for('logout') }}">Log out</a>
+  </main>
+</body>
+</html>

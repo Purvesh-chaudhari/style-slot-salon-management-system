@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live queue | Style Slot</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Live queue</h1>
+
+    <div class="total">
+      Total waiting
+      <strong>{{ total }}</strong>
+    </div>
+
+    <div class="queue">
+      <div class="row head">
+        <span>Token</span>
+        <span>Service</span>
+        <span>Status</span>
+      </div>
+
+      {% for r in rows %}
+        <div class="row {% if r[3] == my_id %}mine{% endif %}">
+          <span>{{ r[0] }}</span>
+          <span>{{ r[1] }}</span>
+          <span>{{ r[2] }}</span>
+        </div>
+      {% else %}
+        <p class="empty">No one is in the queue yet.</p>
+      {% endfor %}
+    </div>
+
+    <form action="{{ url_for('book') }}">
+      <button>Book seat</button>
+    </form>
+    <a href="{{ url_for('logout') }}">Log out</a>
+  </main>
+</body>
+</html>
