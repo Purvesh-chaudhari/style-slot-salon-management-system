@@ -225,3 +225,4 @@ def logout():
 
 create_tables()
 app.run(port=5001, debug=True)
+
