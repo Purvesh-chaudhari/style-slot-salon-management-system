@@ -1,4 +1,5 @@
 import sqlite3
+import os
 from datetime import datetime
 from flask import Flask, render_template, request, redirect, url_for, session
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -6,6 +7,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 app = Flask(__name__)
 app.secret_key = "change-this-later"
 
+app.secret_key = os.environ.get("SECRET_KEY", "dev-only-key")
 SERVICES = {"Haircut": 100, "Shaving": 60, "Massage": 150, "Haircut + Shaving": 150}
 SLOTS = ["10:00", "11:00", "12:00", "16:00", "17:00", "18:00", "19:00"]
 SEATS = ["1", "2", "3"]
@@ -30,7 +32,7 @@ def create_tables():
     owner = db.execute("SELECT id FROM users WHERE role = 'owner'").fetchone()
     if not owner:
         db.execute("INSERT INTO users (name, mobile, password, role) VALUES (?, ?, ?, 'owner')",
-                   ("Monty", "9999999999", generate_password_hash("owner123")))
+                   ("Monty", "9999999999", generate_password_hash(os.environ.get("OWNER_PASSWORD", "owner123"))))
     db.commit()
     db.close()
 
@@ -224,5 +226,6 @@ def logout():
     return redirect(url_for("home"))
 
 create_tables()
-app.run(port=5001, debug=True)
 
+if __name__ == "__main__":
+    app.run(port=5001, debug=os.environ.get("DEBUG") == "1")
